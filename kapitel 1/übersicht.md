@@ -20,6 +20,7 @@ Das Bild hat Grenzen, und die gehören dazu: Wer in einer WG die Küche anzünde
 ## Aufbau
 
 ![Selbst-Cloud_Kapitel_1.png](./Selbst-Cloud_Kapitel_1.png)
+[Selbst-Cloud_Kapitel_1.excalidraw](./Selbst-Cloud_Kapitel_1.excalidraw)
 
 Jeder Dienst hat sein eigenes Docker-Netz, das er nur mit Traefik teilt. Datenbanken hängen in internen Netzen ohne Weg nach draußen. Dienste sehen sich gegenseitig nicht.
 
