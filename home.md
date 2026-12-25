@@ -85,6 +85,8 @@ Das Bedrohungsmodell ist ehrlich gewählt: automatisierte Angriffe durch Bots, G
 
 Fehler gefunden, etwas unklar, eine Lektion auf deinem Server nachgebaut? Rückmeldungen sind willkommen, über das Repository des Kurses oder direkt:
 
+- **Repository (Forgejo):** [code.do9ita.de/Tom/selbst-cloud-wiki](https://code.do9ita.de/Tom/selbst-cloud-wiki)
+- **Repository (GitHub-Spiegel):** [github.com/tomirgang/selbst-cloud-wiki](https://github.com/tomirgang/selbst-cloud-wiki)
 - **E-Mail:** tom@selbst-cloud.de
 - **Mastodon:** @tom@chaos.social
 - **Matrix:** @tom:do9ita.de
