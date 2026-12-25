@@ -17,6 +17,7 @@ Jedes Kapitel baut ein vollständiges System mit diesen vier Eigenschaften:
 
 Der Kurs erklärt alles mit einem Bild, das von Kapitel zu Kapitel wächst.
 
+- **Kapitel 0, der Schaukasten:** Noch kein eigenes Haus. Eine statische Seite bei GitHub Pages ist ein gemieteter Schaukasten, um den sich der Vermieter kümmert. Die Adresse (eigene Domain) gehört dir und zieht später mit. Optional ein Postfach bei der Post (Mailanbieter) unter derselben Adresse.
 - **Kapitel 1, die Wohngemeinschaft:** Ein kleiner Server ist eine Wohnung. Jeder Dienst hat ein Zimmer mit Schloss (einen Container), alle teilen sich Flur, Küche und Haustür.
 - **Kapitel 2, das Mehrfamilienhaus:** Ein größerer Server mit Proxmox. Jeder wichtige Dienst bekommt eine eigene Wohnung mit eigenen Wänden (LXC-Container oder virtuelle Maschine). Die Hausverwaltung kann ganze Wohnungen sichern und zurückdrehen.
 - **Kapitel 3, das Haus nach Bauplan:** Alles im Haus steht in einem Bauplan (Git-Repository). Ein Verwalter vergleicht Haus und Plan ständig, Änderungen werden vorher geprüft, Hausordnungen regeln, wer wen besuchen darf (Kubernetes mit K3s und GitOps).
@@ -30,6 +31,7 @@ In jedem Haus gleich:
 
 ## Welche Stufe passt?
 
+- **Kapitel 0** passt, wenn du zuerst nur eine Seite mit Terminen, Kontakt und Impressum unter eigener Domain brauchst. Kein Server, keine Kosten außer der Domain, nur ein Browser. Die vier Eigenschaften gelten hier in kleinem Maßstab.
 - **Kapitel 1** passt, wenn du anfängst, eine Handvoll Dienste betreiben willst und ein kleines Budget hast. Ein VPS mit 4 bis 8 GB Arbeitsspeicher reicht. Du brauchst kein Vorwissen über Linux, Netzwerke oder Docker.
 - **Kapitel 2** passt, wenn einzelne Dienste besonders schützenswerte Daten halten, wenn große Dienste wie Nextcloud dazukommen oder wenn du ganze Systeme sichern und zurückdrehen willst. Du brauchst einen eigenen Server (Root Server) und das Wissen aus Kapitel 1.
 - **Kapitel 3** passt, wenn mehrere Personen die Technik betreuen, jede Änderung nachvollziehbar sein soll und Updates vor dem Einspielen geprüft werden sollen. Es braucht am meisten Lernzeit und setzt Kapitel 1 und 2 voraus.
@@ -62,9 +64,10 @@ Die Lektionen zeigen erst den Weg von Hand, damit du verstehst, was passiert. Wo
 
 ## Die Kapitel
 
-- **[[Kapitel 1/Übersicht]]:** Die eigene Cloud auf einem kleinen VPS, mit Docker Compose. Entwurf.
-- **[[Kapitel 2/Übersicht]]:** Das Mehrfamilienhaus mit Proxmox, LXC und VMs. Entwurf.
-- **[[Kapitel 3/Übersicht]]:** Das Haus nach Bauplan mit K3s und GitOps, wahlweise mit Flux oder Argo CD. Entwurf.
+- **[[Kapitel 0/Übersicht]]:** Eine statische Seite mit GitHub Pages und eigener Domain, optional mit Jekyll oder Hugo und Mail mit Zoho oder mailbox.org.
+- **[[Kapitel 1/Übersicht]]:** Die eigene Cloud auf einem kleinen VPS, mit Docker Compose.
+- **[[Kapitel 2/Übersicht]]:** Das Mehrfamilienhaus mit Proxmox, LXC und VMs.
+- **[[Kapitel 3/Übersicht]]:** Das Haus nach Bauplan mit K3s und GitOps, wahlweise mit Flux oder Argo CD.
 
 ## Für alle Kapitel
 
