@@ -45,6 +45,13 @@ Die Lektionen bauen aufeinander auf. Arbeite sie in dieser Reihenfolge durch.
 15. [[Kapitel 1/Abschlussprüfung]]: Checkliste und Übungen
 16. [[Kapitel 1/Wann diese Stufe nicht mehr reicht]]
 
+### Anhang (optional)
+
+Für die vier Eigenschaften nicht nötig. Sinnvoll, wenn die Grundausstattung läuft und die Abschlussprüfung bestanden ist. Beide Anhänge sind unabhängig voneinander.
+
+- [[Kapitel 1/Anhang A CrowdSec]]: Angriffsmuster erkennen, Sperrliste der Gemeinschaft, Bouncer in Traefik und in der Firewall
+- [[Kapitel 1/Anhang B Geo-Blocking]]: SSH und HTTPS nur aus dem eigenen Land, Länderliste monatlich aktualisiert
+
 Nachschlagen: [[Kapitel 1/Referenz]] enthält alle Dateien des fertigen Kapitels an einem Stück.
 
 ## Was du brauchst
