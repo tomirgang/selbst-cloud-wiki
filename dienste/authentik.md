@@ -1,107 +1,39 @@
-# Recht und Datenschutz
+# Authentik
 
-## Worum es geht
 
-Wer Dienste für andere Menschen betreibt, verarbeitet deren Daten: Namen, E-Mail-Adressen, Passwörter, Dateien, Nachrichten, IP-Adressen in Protokollen. Damit übernimmst du Pflichten. Die meisten sind mit einigen Seiten Text und ein paar Gewohnheiten erfüllt.
 
-## Wer ist betroffen?
+Authentik ist ein Identity Provider: Er verwaltet Konten und Gruppen und meldet Personen bei anderen Diensten an, per OIDC, SAML, LDAP oder Forward-Auth über den Reverse Proxy. Anmeldung mit Passkeys, Abläufe (Flows) für Anmeldung, Registrierung und Wiederherstellung lassen sich in der Oberfläche anpassen.
 
-- **Nur für die eigene Familie:** Die DSGVO gilt nicht für ausschließlich persönliche oder familiäre Tätigkeiten (Art. 2 Abs. 2 lit. c DSGVO). Die technischen Grundsätze dieser Seite sind trotzdem sinnvoll.
-- **Für einen Verein, ein Team, einen Freundeskreis über die Familie hinaus:** Die DSGVO gilt. Verantwortlich ist bei einem Verein der Verein, vertreten durch den Vorstand, nicht die Person, die die Technik betreut.
-- **Öffentlich erreichbare Inhalte** (Website, Wiki, öffentliche Statusseite): zusätzlich Impressum und Datenschutzerklärung für die Besucher.
+## Links
 
-Wo die Grenze im Einzelfall liegt, ist nicht immer eindeutig. Im Zweifel die Pflichten erfüllen: Der Aufwand ist gering.
+- **Homepage:** https://goauthentik.io
+- **Quellcode:** https://github.com/goauthentik/authentik
+- **Lizenz:** überwiegend MIT; Funktionen der Enterprise-Ausgabe unter eigener Lizenz
 
-## Die Checkliste
+## Im Kurs
 
-### Impressum
+Hausausweis in allen drei Kapiteln: [[Kapitel 1/Der Hausausweis]], [[Kapitel 2/Der Hausausweis]], [[Kapitel 3/Authentik im Cluster]]. Grundsätze in [[Gemeinsam/Authentik-Konzept]].
 
-- Pflicht für geschäftsmäßige digitale Dienste nach § 5 Digitale-Dienste-Gesetz (DDG). Eine öffentliche Website eines Vereins fällt in aller Regel darunter.
-- Ob Dienste, die nur nach Anmeldung für Mitglieder erreichbar sind, ein Impressum brauchen, ist umstritten (Annahme: eher nein). Ein Link auf das Impressum der Vereinswebsite auf der Anmeldeseite von Authentik ([[Dienste/Authentik]]) kostet nichts und beseitigt die Frage.
-- Inhalt: Name und Anschrift des Vereins, vertretungsberechtigte Personen, Kontakt, Registergericht und Registernummer.
+## Pro
 
-### Datenschutzerklärung
+- Alle gängigen Verfahren in einem Dienst: OIDC, SAML, LDAP, Forward-Auth für Traefik
+- Passkeys, Gruppen und Bindungen in einer verständlichen Oberfläche
+- Konfiguration als Blueprints (YAML) möglich, passt zu Kapitel 3
 
-Informationspflicht nach Art. 13 DSGVO. Für jeden Dienst:
+## Contra
 
-- welche Daten verarbeitet werden und wozu,
-- auf welcher Rechtsgrundlage (bei Mitgliedern meist die Mitgliedschaft, Art. 6 Abs. 1 lit. b DSGVO; bei Protokollen das berechtigte Interesse an einem sicheren Betrieb, lit. f),
-- wie lange die Daten gespeichert werden,
-- wer sie außerdem erhält (Hosting-Anbieter, Mailanbieter, bei Matrix ([[Dienste/Matrix]]) andere Server),
-- welche Rechte die Betroffenen haben und an wen sie sich wenden.
+- Braucht etwa 1 bis 1,5 GB Arbeitsspeicher mit PostgreSQL, mehr als schlanke Alternativen
+- Hauptversionen müssen der Reihe nach eingespielt werden, deshalb keine automatischen Updates
+- Ausfallrisiko: Fällt Authentik aus, sind alle Dienste hinter dem Hausausweis gesperrt
 
-Erreichbar auf der Anmeldeseite von Authentik und in jedem öffentlichen Dienst.
+## Alternativen
 
-### Verträge zur Auftragsverarbeitung (AVV)
-
-Nach Art. 28 DSGVO mit jedem Anbieter, der Daten im Auftrag verarbeitet:
-
-- Anbieter des Servers (VPS oder Root Server),
-- Speicher für das Backup (Storage Box, S3),
-- Mailanbieter für den Versand von Benachrichtigungen,
-- Git-Dienst in Kapitel 3, wenn dort mehr als Konfiguration liegt.
-
-Seriöse Anbieter stellen den Vertrag in ihrer Verwaltungsoberfläche bereit. Anbieter mit Sitz in der EU vereinfachen die Sache, weil keine Übermittlung in Drittländer zu prüfen ist ([[Kapitel 1/VPS mieten]]).
-
-### Verzeichnis der Verarbeitungstätigkeiten
-
-Nach Art. 30 DSGVO. Die Ausnahme für kleine Organisationen greift praktisch nie, weil die Verarbeitung regelmäßig stattfindet. Eine Tabelle oder Liste je Dienst reicht: Zweck, Kategorien von Daten und Personen, Empfänger, Löschfristen, Verweis auf die technischen Maßnahmen.
-
-### Technische und organisatorische Maßnahmen (TOM)
-
-Art. 32 DSGVO verlangt einen dem Risiko angemessenen Schutz. Der Kurs liefert die Bausteine; aufschreiben musst du sie selbst:
-
-- Verschlüsselung der Verbindungen (TLS) und der Backups,
-- Zugriffskontrolle über Authentik mit Passkeys, Rechte über Gruppen,
-- Trennung der Dienste (Netze, Wohnungen, NetworkPolicies),
-- automatische Updates und Überwachung,
-- getestete Wiederherstellung ([[Gemeinsam/Backup-Grundsätze]]),
-- wer Admin-Zugang hat und wie er vergeben und entzogen wird.
-
-Die Abschnitte "Warum so" der Lektionen eignen sich als Begründung.
-
-### Datenschutzbeauftragte Person
-
-In Deutschland nach § 38 BDSG erst nötig, wenn in der Regel mindestens 20 Personen ständig mit der automatisierten Verarbeitung personenbezogener Daten beschäftigt sind, oder bei besonders sensiblen Daten. Für die meisten Vereine trifft das nicht zu. Eine benannte Ansprechperson für Datenschutzfragen ist trotzdem hilfreich.
-
-### Meldung von Datenpannen
-
-Wird eingebrochen oder gehen Daten verloren, ist die Datenschutzbehörde unter Umständen **innerhalb von 72 Stunden** zu informieren (Art. 33 DSGVO), bei hohem Risiko auch die Betroffenen (Art. 34). Was eine Datenpanne ist und wie der Ablauf aussieht, steht in [[Kapitel 1/Der Ernstfall]] und [[Kapitel 3/Ablauf eines Sicherheitsvorfalls]]. Die Frist beginnt mit dem Bekanntwerden, nicht mit dem Ende der Aufräumarbeiten. Auch eine Panne, die nicht gemeldet werden muss, wird intern dokumentiert.
-
-### Rechte der Betroffenen
-
-- **Auskunft** (Art. 15): Welche Daten liegen über eine Person vor? Hilfreich ist eine Liste aller Dienste mit eigenen Konten.
-- **Löschung** (Art. 17): beim Ausscheiden und auf Wunsch, soweit keine Aufbewahrungspflicht entgegensteht.
-- **Berichtigung, Einschränkung, Datenübertragbarkeit:** selten verlangt, aber zu beantworten, in der Regel innerhalb eines Monats.
-
-## Was die Technik dazu beiträgt
-
-### Protokolle und Speicherdauer
-
-IP-Adressen in Protokollen sind personenbezogene Daten. Sie dürfen zur Sicherheit des Betriebs gespeichert werden, aber nicht unbegrenzt.
-
-- **Zugriffsprotokolle von Traefik:** In Kapitel 1 begrenzt der Log-Treiber von Docker die Größe (10 MB, drei Dateien), nicht die Zeit. In Kapitel 2 liegen sie im Journal der Loge; `MaxRetentionSec=14day` in der Konfiguration von journald begrenzt die Zeit. Eine Frist von 7 bis 14 Tagen ist üblich (Annahme, keine feste Vorgabe).
-- **Authentik** speichert Ereignisse mit IP-Adressen. Die Aufbewahrungsdauer lässt sich in den Systemeinstellungen festlegen und gehört in die Datenschutzerklärung.
-- **Backups** enthalten dieselben Daten. Ihre Aufbewahrung (im Kurs bis zu sechs Monate) gehört ebenfalls in die Datenschutzerklärung. Gelöschte Daten verschwinden aus den Backups erst mit dem Ablauf der Frist.
-
-### Cookies
-
-Die Dienste im Kurs setzen nur Cookies, die für die Anmeldung technisch nötig sind. Dafür ist keine Einwilligung nötig (§ 25 Abs. 2 TDDDG), ein Banner entfällt. Wer Statistik- oder Analysewerkzeuge ergänzt, braucht dagegen eine Einwilligung.
-
-### Dienste mit Besonderheiten
-
-- **Vaultwarden ([[Dienste/Vaultwarden]]):** Die Daten sind auf den Geräten verschlüsselt, der Server kennt die Inhalte nicht.
-- **Nextcloud ([[Dienste/Nextcloud]]):** Dateien liegen ohne Zusatz unverschlüsselt auf dem Server. Wer den Server betreut, kann sie lesen. Das gehört offen gesagt.
-- **Matrix:** Bei Föderation gehen Nachrichten und Namen an andere Server, die du nicht kontrollierst. Verschlüsselte Räume schützen die Inhalte, nicht aber, wer mit wem in welchem Raum ist.
-- **Mail:** Ein eigener Mailserver ([[Dienste/Mailserver]]) bringt zusätzliche Pflichten und Risiken. Der Kurs betreibt keinen ([[Gemeinsam/Dienstkatalog]]).
-
-## Organisatorisches
-
-- **Nutzungsordnung:** wer die Dienste nutzen darf, wofür, was nicht erlaubt ist (etwa fremde urheberrechtlich geschützte Inhalte öffentlich teilen), was beim Ausscheiden passiert. Bei einem Verein vom Vorstand beschlossen.
-- **Ausscheiden:** Konto sperren, Daten nach einer Frist löschen, die Person vorher über Export informieren. Ablauf in [[Gemeinsam/Authentik-Konzept]].
-- **Verpflichtung auf Vertraulichkeit** für alle mit Admin-Zugang, schriftlich.
-- **Dokumentation an einem Ort:** Datenschutzerklärung, Verzeichnis, TOM, AVV, Notfallkontakte. Nicht nur auf dem Server, der gerade ausgefallen sein könnte.
+- **Keycloak:** sehr verbreitet und ausgereift, Java, mehr Speicher, komplexere Oberfläche
+- **Authelia:** schlank, Konfiguration als Datei, Benutzer in Datei oder LDAP, OIDC-Anbieter eingebaut
+- **Zitadel:** mandantenfähig, für größere Organisationen
+- **Kanidm:** schlank, in Rust, mit eigenem LDAP und Unix-Anmeldung
+- **Pocket ID:** sehr einfach, nur OIDC mit Passkeys
 
 ***
 
-Zurück zur [[Home]]
+Zurück zum [[Gemeinsam/Dienstkatalog]]
