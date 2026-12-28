@@ -17,7 +17,7 @@ Wo die Grenze im Einzelfall liegt, ist nicht immer eindeutig. Im Zweifel die Pfl
 ### Impressum
 
 - Pflicht für geschäftsmäßige digitale Dienste nach § 5 Digitale-Dienste-Gesetz (DDG). Eine öffentliche Website eines Vereins fällt in aller Regel darunter.
-- Ob Dienste, die nur nach Anmeldung für Mitglieder erreichbar sind, ein Impressum brauchen, ist umstritten (Annahme: eher nein). Ein Link auf das Impressum der Vereinswebsite auf der Anmeldeseite von Authentik kostet nichts und beseitigt die Frage.
+- Ob Dienste, die nur nach Anmeldung für Mitglieder erreichbar sind, ein Impressum brauchen, ist umstritten (Annahme: eher nein). Ein Link auf das Impressum der Vereinswebsite auf der Anmeldeseite von Authentik ([[Dienste/Authentik]]) kostet nichts und beseitigt die Frage.
 - Inhalt: Name und Anschrift des Vereins, vertretungsberechtigte Personen, Kontakt, Registergericht und Registernummer.
 
 ### Datenschutzerklärung
@@ -27,7 +27,7 @@ Informationspflicht nach Art. 13 DSGVO. Für jeden Dienst:
 - welche Daten verarbeitet werden und wozu,
 - auf welcher Rechtsgrundlage (bei Mitgliedern meist die Mitgliedschaft, Art. 6 Abs. 1 lit. b DSGVO; bei Protokollen das berechtigte Interesse an einem sicheren Betrieb, lit. f),
 - wie lange die Daten gespeichert werden,
-- wer sie außerdem erhält (Hosting-Anbieter, Mailanbieter, bei Matrix andere Server),
+- wer sie außerdem erhält (Hosting-Anbieter, Mailanbieter, bei Matrix ([[Dienste/Matrix]]) andere Server),
 - welche Rechte die Betroffenen haben und an wen sie sich wenden.
 
 Erreichbar auf der Anmeldeseite von Authentik und in jedem öffentlichen Dienst.
@@ -90,10 +90,10 @@ Die Dienste im Kurs setzen nur Cookies, die für die Anmeldung technisch nötig 
 
 ### Dienste mit Besonderheiten
 
-- **Vaultwarden:** Die Daten sind auf den Geräten verschlüsselt, der Server kennt die Inhalte nicht.
-- **Nextcloud:** Dateien liegen ohne Zusatz unverschlüsselt auf dem Server. Wer den Server betreut, kann sie lesen. Das gehört offen gesagt.
+- **Vaultwarden ([[Dienste/Vaultwarden]]):** Die Daten sind auf den Geräten verschlüsselt, der Server kennt die Inhalte nicht.
+- **Nextcloud ([[Dienste/Nextcloud]]):** Dateien liegen ohne Zusatz unverschlüsselt auf dem Server. Wer den Server betreut, kann sie lesen. Das gehört offen gesagt.
 - **Matrix:** Bei Föderation gehen Nachrichten und Namen an andere Server, die du nicht kontrollierst. Verschlüsselte Räume schützen die Inhalte, nicht aber, wer mit wem in welchem Raum ist.
-- **Mail:** Ein eigener Mailserver bringt zusätzliche Pflichten und Risiken. Der Kurs betreibt keinen ([[Gemeinsam/Dienstkatalog]]).
+- **Mail:** Ein eigener Mailserver ([[Dienste/Mailserver]]) bringt zusätzliche Pflichten und Risiken. Der Kurs betreibt keinen ([[Gemeinsam/Dienstkatalog]]).
 
 ## Organisatorisches
 
